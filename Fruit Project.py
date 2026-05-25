@@ -6,16 +6,11 @@ con = pymysql.connect(
     password="MYsql@07",
     database="fruits"
 )
-
 cursor = con.cursor()
 
-
-# ---------------- MOBILE VALIDATION ----------------
 def check_mobile(mobile):
     return len(mobile) == 10 and mobile.isdigit()
 
-
-# ---------------- ADMIN REGISTER ----------------
 def admin_register():
     name = input("Enter admin name: ")
     password = input("Enter password: ")
@@ -27,9 +22,6 @@ def admin_register():
 
     con.commit()
     print("Admin Registered Successfully!")
-
-
-# ---------------- ADMIN LOGIN ----------------
 def admin_login():
     name = input("Enter admin name: ")
     password = input("Enter password: ")
@@ -52,8 +44,6 @@ def admin_login():
             print("5.Logout")
 
             ch = input("Enter choice: ")
-
-            # -------- VIEW FRUITS --------
             if ch == "1":
                 cursor.execute("SELECT * FROM fruits")
 
@@ -61,8 +51,7 @@ def admin_login():
 
                 for row in data:
                     print(row)
-
-            # -------- ADD FRUIT --------
+                    
             elif ch == "2":
 
                 while True:
@@ -104,7 +93,7 @@ def admin_login():
                     if more.lower() != "yes":
                         break
 
-            # -------- REMOVE FRUIT --------
+        
             elif ch == "3":
 
                 while True:
@@ -150,7 +139,7 @@ def admin_login():
                     if more.lower() != "yes":
                         break
 
-            # -------- VIEW PROFIT --------
+            
             elif ch == "4":
 
                 cursor.execute(
@@ -161,7 +150,7 @@ def admin_login():
 
                 print("Total Profit:", profit if profit else 0)
 
-            # -------- LOGOUT --------
+            
             elif ch == "5":
                 print("Admin Logout Successful!")
                 break
@@ -170,7 +159,6 @@ def admin_login():
         print("Invalid Admin!")
 
 
-# ---------------- USER REGISTER ----------------
 def user_register():
 
     name = input("Enter name: ")
@@ -191,7 +179,7 @@ def user_register():
     print("User Registered Successfully!")
 
 
-# ---------------- USER LOGIN ----------------
+
 def user_login():
 
     name = input("Enter name: ")
@@ -212,7 +200,6 @@ def user_login():
         print("Invalid Login!")
 
 
-# ---------------- USER PANEL ----------------
 def user_panel(username):
 
     cart = []
@@ -235,15 +222,14 @@ def user_panel(username):
 
         ch = input("Enter choice: ")
 
-        # -------- VIEW FRUITS --------
+    
         if ch == "1":
 
             cursor.execute("SELECT * FROM fruits")
 
             for row in cursor.fetchall():
                 print(row)
-
-        # -------- ADD TO CART --------
+                
         elif ch == "2":
 
             while True:
@@ -293,7 +279,6 @@ def user_panel(username):
                 if more.lower() != "yes":
                     break
 
-        # -------- REMOVE FROM CART --------
         elif ch == "3":
 
             while True:
@@ -316,7 +301,7 @@ def user_panel(username):
 
                             cart.remove(item)
 
-                        # PARTIAL REMOVE
+                        
                         else:
 
                             price_per_qty = item[2] / item[1]
@@ -343,7 +328,7 @@ def user_panel(username):
                 if more.lower() != "yes":
                     break
 
-        # -------- GENERATE BILL --------
+        
         elif ch == "4":
 
             print("\n========== BILL ==========")
@@ -374,14 +359,13 @@ def user_panel(username):
 
             con.commit()
 
-        # -------- LOGOUT --------
+        
         elif ch == "5":
 
             print("User Logout Successful!")
             break
 
 
-# ---------------- MAIN MENU ----------------
 while True:
 
     print("\n1.Admin")
@@ -390,7 +374,7 @@ while True:
 
     choice = input("Enter choice: ")
 
-    # -------- ADMIN --------
+
     if choice == "1":
 
         print("\n1.Register")
@@ -404,7 +388,7 @@ while True:
         elif ch == "2":
             admin_login()
 
-    # -------- USER --------
+    
     elif choice == "2":
 
         print("\n1.Register")
@@ -418,7 +402,7 @@ while True:
         elif ch == "2":
             user_login()
 
-    # -------- EXIT --------
+    
     elif choice == "3":
 
         print("😊 Thank You!")
